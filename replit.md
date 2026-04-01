@@ -94,3 +94,18 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+### `artifacts/ac-repair-qc` (`@workspace/ac-repair-qc`)
+
+Next.js 15 App Router marketing website for emergency AC repair services in Queen City, TX. No backend — fully static export.
+
+- **Framework**: Next.js 15 (App Router, static export via `output: 'export'`)
+- **Styling**: Tailwind CSS v4 via `@tailwindcss/postcss`, custom navy/orange color palette
+- **Fonts**: Outfit (headings) + Inter (body) via `next/font/google`
+- **Pages**: Home (`/`), Services (`/services`), About (`/about`), Blog (`/blog`), Contact (`/contact`)
+- **Components**: shadcn/ui in `src/components/ui/` (all with `"use client"` for Next.js compatibility)
+- **Dev**: `pnpm --filter @workspace/ac-repair-qc run dev` (runs `next dev -p $PORT`)
+- **Build**: `pnpm --filter @workspace/ac-repair-qc run build` (outputs to `dist/public/`)
+- **Served at**: `/` (previewPath)
+- **SEO**: Per-page metadata exports, Schema.org LocalBusiness JSON-LD in layout
+- **Note**: TypeScript paths `@/*` resolve to both `./src/*` and `./` (root), managed by Next.js auto-config
