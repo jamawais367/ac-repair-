@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "GaztUTopgo9XE0xMEzpg-"
+uri = "file://artifacts/ac-repair-qc/public/hero-bg.png"
+type = "image"
+title = "HVAC tech working outside"

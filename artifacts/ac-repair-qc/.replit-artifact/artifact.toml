@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Emergency AC Repair Queen City TX"
+version = "1.0.0"
+id = "artifacts/ac-repair-qc"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22019
+
+[services.development]
+run = "pnpm --filter @workspace/ac-repair-qc run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ac-repair-qc", "run", "build" ]
+publicDir = "artifacts/ac-repair-qc/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22019"
+BASE_PATH = "/"
