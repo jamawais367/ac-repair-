@@ -65,7 +65,7 @@ export function ServiceForm() {
               <FormItem>
                 <FormLabel className="font-semibold">Phone Number</FormLabel>
                 <FormControl>
-                  <Input placeholder="(903) 555-0000" className="bg-secondary/50 h-12" {...field} />
+                  <Input type="tel" placeholder="(903) 555-0000" className="bg-secondary/50 h-12" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -78,7 +78,7 @@ export function ServiceForm() {
               <FormItem>
                 <FormLabel className="font-semibold">Email Address</FormLabel>
                 <FormControl>
-                  <Input placeholder="john@example.com" className="bg-secondary/50 h-12" {...field} />
+                  <Input type="email" placeholder="john@example.com" className="bg-secondary/50 h-12" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
