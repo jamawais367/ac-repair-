@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Phone, Clock, ThermometerSun, Wrench, Snowflake, Fan, Zap, ArrowRight, Home, Building2, ShieldCheck } from "lucide-react";
+import { Phone, Clock, ThermometerSun, Wrench, Snowflake, Fan, Zap, ArrowRight, Home, Building2, ShieldCheck, Wind, Droplets, Cpu, Thermometer, Settings2, Volume2, Filter, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/FadeIn";
 import Link from "next/link";
@@ -36,19 +36,28 @@ export function ServicesContent() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { icon: Clock, title: "24/7 Emergency AC Repair", desc: "AC failures don't happen on a schedule. We're available round-the-clock to restore your comfort fast. Our technicians carry the most common parts to fix your system on the first visit." },
-              { icon: ThermometerSun, title: "AC Not Cooling Fix", desc: "Is your system running but blowing warm air? This is a common issue caused by dirty coils, refrigerant leaks, or failing compressors. We'll diagnose the exact cause and repair it efficiently." },
-              { icon: Wrench, title: "Thermostat Issues", desc: "A faulty thermostat can cause your AC to run constantly or not at all. We repair, calibrate, and replace thermostats, including upgrading to smart thermostats for better energy efficiency." },
-              { icon: Snowflake, title: "Refrigerant Leak Repair", desc: "Low refrigerant means your AC can't cool your home. We use specialized equipment to locate leaks, safely repair them, and recharge your system with the correct amount of Freon." },
-              { icon: Fan, title: "Compressor & Fan Repair", desc: "The compressor is the heart of your AC, and the fans move the air. If you hear strange noises or notice reduced airflow, we can expertly diagnose and repair or replace these vital components." },
-              { icon: Zap, title: "System Diagnostics", desc: "Not sure what's wrong? Our comprehensive system diagnostics identify hidden issues before they turn into major breakdowns. We provide clear explanations and upfront pricing." }
+              { icon: ThermometerSun, title: "AC Not Cooling Repair", desc: "Is your system running but blowing warm air? We diagnose the root cause — dirty coils, refrigerant leaks, or failing compressors — and get your AC cooling again fast." },
+              { icon: Wrench, title: "AC Installation Service", desc: "Need a brand-new system? We professionally install all major AC brands with proper sizing, duct connections, and electrical hookups for maximum efficiency from day one." },
+              { icon: ShieldCheck, title: "AC Maintenance Service", desc: "Prevent costly breakdowns with regular tune-ups. Our maintenance service includes coil cleaning, electrical checks, refrigerant level inspection, and a full system performance report." },
+              { icon: Clock, title: "Emergency AC Repair (24/7)", desc: "AC failures don't follow business hours. We're on call 24 hours a day, 7 days a week, including weekends and holidays, to restore your comfort as quickly as possible." },
+              { icon: Snowflake, title: "Gas / Refrigerant Refill", desc: "Low refrigerant means poor cooling and higher energy bills. We safely locate leaks, fix them, and recharge your system with the precise amount of refrigerant it needs." },
+              { icon: Settings2, title: "Compressor Repair & Replacement", desc: "The compressor is the heart of your AC. If it's overheating, making clicking sounds, or not starting, we'll repair or replace it promptly to bring your system back to life." },
+              { icon: Zap, title: "Electrical Wiring Repair", desc: "Faulty wiring is a common cause of AC failure and a serious safety risk. Our certified technicians inspect, repair, and replace damaged wiring and electrical connections safely." },
+              { icon: Fan, title: "AC Fan / Motor Repair", desc: "A damaged fan or motor means poor airflow and overheating. We repair or replace indoor blower fans and outdoor condenser fan motors to restore proper system operation." },
+              { icon: Wind, title: "Airflow Problem Fix", desc: "Weak or uneven airflow affects your comfort and your AC's efficiency. We inspect ducts, blowers, and filters to find the blockage or mechanical issue and resolve it completely." },
+              { icon: Sparkles, title: "AC Coil Cleaning", desc: "Dirty evaporator and condenser coils reduce cooling efficiency and can cause ice buildup. We deep-clean both coils so your system runs at peak performance all season long." },
+              { icon: Filter, title: "Filter Cleaning Service", desc: "Clogged filters restrict airflow and put strain on your entire system. We clean or replace your air filters and advise on the right replacement schedule for your home." },
+              { icon: Droplets, title: "Water Leakage Repair", desc: "Water dripping from your AC unit is a sign of a blocked drain line, frozen coil, or condensate pump failure. We quickly find the source and fix the leak before it causes damage." },
+              { icon: Thermometer, title: "Thermostat Repair / Replacement", desc: "A faulty thermostat can cause your AC to run constantly or not at all. We repair, recalibrate, or upgrade your thermostat — including smart thermostat installation." },
+              { icon: Volume2, title: "Strange Noise Fixing", desc: "Banging, squealing, or rattling from your AC unit signals a mechanical problem. We identify the exact cause — loose parts, worn bearings, or debris — and fix it on the spot." },
+              { icon: Cpu, title: "PCB / Circuit Board Repair", desc: "A faulty PCB can shut down your entire AC system. Our technicians diagnose and repair or replace printed circuit boards to restore full electronic control of your unit." },
             ].map((service, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
+              <FadeIn key={i} delay={(i % 3) * 0.1}>
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-border h-full flex flex-col">
                   <div className="h-16 w-16 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
                     <service.icon className="h-8 w-8 text-accent" />
                   </div>
-                  <h3 className="text-2xl font-heading font-bold text-foreground mb-4">{service.title}</h3>
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-3">{service.title}</h3>
                   <p className="text-muted-foreground leading-relaxed flex-grow">{service.desc}</p>
                 </div>
               </FadeIn>
