@@ -1,8 +1,25 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "GaztUTopgo9XE0xMEzpg-"
 uri = "file://artifacts/ac-repair-qc/public/hero-bg.png"
 type = "image"
 title = "HVAC tech working outside"
+
+[[outputs]]
+id = "E3aMjYyJnW-d7AkrJYXiu"
+uri = "file://attached_assets/stock_images/ac-technician-repair_1.jpg"
+type = "image"
+title = "HVAC technician repairing air conditioner unit outside home, professional uniform, Texas summer"
+
+[[outputs]]
+id = "JUUwt67HDSo9FSDv-l7sp"
+uri = "file://attached_assets/stock_images/ac-technician-repair_2.jpg"
+type = "image"
+title = "HVAC technician repairing air conditioner unit outside home, professional uniform, Texas summer"
+
+[[outputs]]
+id = "_Jef5O0Q8tR6mEIDM2ZeI"
+uri = "file://attached_assets/stock_images/ac-technician-repair_3.jpg"
+type = "image"
+title = "HVAC technician repairing air conditioner unit outside home, professional uniform, Texas summer"

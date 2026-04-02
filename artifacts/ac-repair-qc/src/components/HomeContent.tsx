@@ -84,7 +84,32 @@ export function HomeContent() {
       <section id="about" className="py-20 bg-white relative z-20 -mt-10 rounded-t-3xl border-t border-border shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-14 items-center max-w-6xl mx-auto">
-            <FadeIn>
+
+            {/* Image side */}
+            <FadeIn delay={0.1} className="order-2 lg:order-1">
+              <div className="relative">
+                <div className="rounded-2xl overflow-hidden shadow-2xl">
+                  <img
+                    src="/ac-technician.jpg"
+                    alt="AC repair technician working on air conditioning unit"
+                    className="w-full h-[480px] object-cover object-top"
+                  />
+                </div>
+                {/* Floating badge */}
+                <div className="absolute -bottom-5 -left-5 bg-accent text-accent-foreground rounded-2xl px-6 py-4 shadow-xl">
+                  <div className="text-3xl font-heading font-extrabold leading-none">10+</div>
+                  <div className="text-sm font-semibold mt-1">Years of Experience</div>
+                </div>
+                {/* Second badge */}
+                <div className="absolute -top-4 -right-4 bg-primary text-primary-foreground rounded-xl px-4 py-3 shadow-lg text-center">
+                  <div className="text-2xl font-heading font-extrabold leading-none">500+</div>
+                  <div className="text-xs font-semibold mt-1">Happy Customers</div>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Text side */}
+            <FadeIn className="order-1 lg:order-2">
               <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Who We Are</h2>
               <h3 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">
                 Queen City's Trusted AC Repair Specialists
@@ -95,7 +120,21 @@ export function HomeContent() {
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                 Founded on the principles of speed, honesty, and quality workmanship, we've helped hundreds of families and businesses get their comfort restored — day or night. When you call us, you'll speak to a real person who dispatches a technician right away.
               </p>
-              <div className="grid grid-cols-3 gap-6 pt-4 border-t border-border">
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Locally owned & community trusted",
+                  "Fully licensed, bonded, and insured",
+                  "Transparent pricing — no hidden fees",
+                  "Service all major brands & models",
+                  "Available nights, weekends & holidays",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-foreground font-medium">
+                    <CheckCircle2 className="h-5 w-5 text-accent shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="grid grid-cols-3 gap-6 pt-6 border-t border-border mb-8">
                 {[
                   { icon: Users, value: "500+", label: "Customers Served" },
                   { icon: Award, value: "10+ Yrs", label: "Experience" },
@@ -108,35 +147,14 @@ export function HomeContent() {
                   </div>
                 ))}
               </div>
+              <Button className="bg-primary hover:bg-primary/90 font-bold" size="lg" asChild>
+                <a href={PHONE_LINK} className="flex items-center gap-2">
+                  <Phone className="h-5 w-5" />
+                  Call Us Now — {PHONE_NUMBER}
+                </a>
+              </Button>
             </FadeIn>
 
-            <FadeIn delay={0.15}>
-              <div className="bg-secondary/40 rounded-2xl p-8 border border-border/50 space-y-5">
-                <h4 className="text-xl font-heading font-bold text-primary mb-2">Don't suffer in the Texas heat.</h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  We understand how extreme the heat can get, and a broken AC is not something you can wait to fix. That's why our team is always ready to respond to urgent calls, day or night — including weekends and holidays.
-                </p>
-                <ul className="space-y-3">
-                  {[
-                    "Locally owned & community trusted",
-                    "Fully licensed, bonded, and insured",
-                    "Transparent pricing — no hidden fees",
-                    "Service all major brands & models",
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-foreground font-medium">
-                      <CheckCircle2 className="h-5 w-5 text-accent shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Button className="w-full mt-2 bg-primary hover:bg-primary/90 font-bold" size="lg" asChild>
-                  <a href={PHONE_LINK} className="flex items-center justify-center gap-2">
-                    <Phone className="h-5 w-5" />
-                    Call Us Now — {PHONE_NUMBER}
-                  </a>
-                </Button>
-              </div>
-            </FadeIn>
           </div>
         </div>
       </section>
@@ -203,6 +221,44 @@ export function HomeContent() {
                 </div>
               </FadeIn>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── IMAGE SHOWCASE ── */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <FadeIn className="text-center mb-10">
+            <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Our Work</h2>
+            <h3 className="text-2xl md:text-3xl font-heading font-bold text-primary">AC Systems We Service &amp; Repair</h3>
+          </FadeIn>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <FadeIn delay={0.05}>
+              <div className="rounded-2xl overflow-hidden shadow-md group">
+                <img
+                  src="/ac-unit-outdoor.jpg"
+                  alt="Outdoor AC compressor unit repair and maintenance"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="bg-secondary/60 px-5 py-3 flex items-center gap-2">
+                  <Snowflake className="h-5 w-5 text-accent shrink-0" />
+                  <span className="font-semibold text-foreground">Outdoor Compressor Units</span>
+                </div>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <div className="rounded-2xl overflow-hidden shadow-md group">
+                <img
+                  src="/ac-unit-indoor.jpg"
+                  alt="Indoor mini-split AC unit installation and repair"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="bg-secondary/60 px-5 py-3 flex items-center gap-2">
+                  <Fan className="h-5 w-5 text-accent shrink-0" />
+                  <span className="font-semibold text-foreground">Indoor Mini-Split &amp; Wall Units</span>
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </section>
