@@ -60,10 +60,19 @@ const blogPosts = [
 export function BlogContent() {
   return (
     <>
-      <section className="bg-primary pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+      <section className="pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+        {/* Background photo — technician inspecting AC unit */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/blog-bg.png"
+            alt="HVAC technician inspecting air conditioning unit"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-primary/85" />
+        </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <FadeIn>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6">AC Tips & Resources</h1>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6">AC Tips &amp; Resources</h1>
             <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
               Expert advice, troubleshooting guides, and energy-saving tips to help you get the most out of your HVAC system.
             </p>

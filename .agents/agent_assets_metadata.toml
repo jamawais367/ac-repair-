@@ -6,6 +6,12 @@ uri = "file://artifacts/ac-repair-qc/public/hero-bg.png"
 type = "image"
 title = "HVAC tech working outside"
 
+[[generated]]
+id = "qvYvcmQlTpLb5GsMsUwOa"
+uri = "file://artifacts/ac-repair-qc/public/blog-bg.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "E3aMjYyJnW-d7AkrJYXiu"
 uri = "file://attached_assets/stock_images/ac-technician-repair_1.jpg"
@@ -41,3 +47,21 @@ id = "S5z_YhtgDlszQMgtBdZjQ"
 uri = "file://attached_assets/stock_images/customer-call-service_3.jpg"
 type = "image"
 title = "friendly customer service representative smiling on phone call, professional, headset, warm lighting"
+
+[[outputs]]
+id = "dr6WYVIgFgKRenNeng4fd"
+uri = "file://attached_assets/stock_images/blog-hvac_1.jpg"
+type = "image"
+title = "HVAC air conditioning tips blog, technician writing notes, home comfort maintenance guide"
+
+[[outputs]]
+id = "mhQQXSjKMHF6Jmt1KvSDw"
+uri = "file://attached_assets/stock_images/blog-hvac_2.jpg"
+type = "image"
+title = "HVAC air conditioning tips blog, technician writing notes, home comfort maintenance guide"
+
+[[outputs]]
+id = "_-Yx3xpqcJ5RAhNleEOBp"
+uri = "file://attached_assets/stock_images/blog-hvac_3.jpg"
+type = "image"
+title = "HVAC air conditioning tips blog, technician writing notes, home comfort maintenance guide"
