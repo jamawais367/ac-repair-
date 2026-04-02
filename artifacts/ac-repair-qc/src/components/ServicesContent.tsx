@@ -12,8 +12,16 @@ const PHONE_LINK = "tel:+19035550100";
 export function ServicesContent() {
   return (
     <>
-      <section className="bg-primary pt-24 pb-16 text-primary-foreground relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==')]"></div>
+      <section className="pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+        {/* Background photo — technician repairing AC unit */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/services-bg.png"
+            alt="HVAC technician repairing an air conditioning unit"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-primary/85" />
+        </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <FadeIn>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6">Our AC Repair Services</h1>
