@@ -7,7 +7,16 @@ import { CheckCircle2, Award, Users, MapPin, HeartHandshake, Wrench } from "luci
 export function AboutContent() {
   return (
     <>
-      <section className="bg-primary pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+      <section className="pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+        {/* Background photo — HVAC team */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/about-bg.png"
+            alt="Queen City AC Repair professional team"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-primary/85" />
+        </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <FadeIn>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6">About Queen City AC Repair</h1>
@@ -22,11 +31,12 @@ export function AboutContent() {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <FadeIn>
-              <div className="aspect-square bg-secondary rounded-3xl overflow-hidden relative border border-border shadow-lg">
-                {/* We don't have a real image, so we use a placeholder styling */}
-                <div className="absolute inset-0 bg-primary/5 flex items-center justify-center">
-                  <Users className="h-32 w-32 text-primary/20" />
-                </div>
+              <div className="aspect-square rounded-3xl overflow-hidden border border-border shadow-xl">
+                <img
+                  src="/about-bg.png"
+                  alt="Queen City AC Repair team of professional technicians"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
             </FadeIn>
             
