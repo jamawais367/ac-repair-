@@ -56,13 +56,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <div className="flex flex-col items-end mr-2">
-              <span className="text-xs font-bold text-muted-foreground uppercase">Call 24/7</span>
-              <a href={PHONE_LINK} className="font-heading font-bold text-xl text-primary hover:text-accent transition-colors">
-                {PHONE_NUMBER}
-              </a>
-            </div>
+          <div className="hidden md:flex items-center">
             <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold shadow-lg shadow-accent/20" asChild>
               <a href={PHONE_LINK} className="flex items-center gap-2">
                 <Phone className="h-5 w-5" />
@@ -91,13 +85,12 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 border-t border-border flex flex-col gap-4">
-              <a href={PHONE_LINK} className="flex items-center justify-center gap-2 font-heading font-bold text-xl text-primary">
-                <Phone className="h-5 w-5" />
-                {PHONE_NUMBER}
-              </a>
+            <div className="pt-4 border-t border-border">
               <Button size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold" asChild>
-                <a href={PHONE_LINK}>Call Now for Emergency</a>
+                <a href={PHONE_LINK} className="flex items-center justify-center gap-2">
+                  <Phone className="h-5 w-5" />
+                  <span>Call Now</span>
+                </a>
               </Button>
             </div>
           </div>
