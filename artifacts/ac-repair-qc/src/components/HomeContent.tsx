@@ -316,8 +316,17 @@ export function HomeContent() {
       </section>
 
       {/* ── 6. CALL TO ACTION + FORM ── */}
-      <section id="contact" className="py-20 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==')]" />
+      <section id="contact" className="py-20 relative overflow-hidden">
+        {/* Background photo */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/contact-bg.jpg"
+            alt="Customer service representative on phone call"
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Dark navy overlay for readability */}
+          <div className="absolute inset-0 bg-primary/88" />
+        </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start max-w-6xl mx-auto">
 

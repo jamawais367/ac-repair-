@@ -23,3 +23,21 @@ id = "_Jef5O0Q8tR6mEIDM2ZeI"
 uri = "file://attached_assets/stock_images/ac-technician-repair_3.jpg"
 type = "image"
 title = "HVAC technician repairing air conditioner unit outside home, professional uniform, Texas summer"
+
+[[outputs]]
+id = "J_ZMNyn_rCec-snq1zwwI"
+uri = "file://attached_assets/stock_images/customer-call-service_1.jpg"
+type = "image"
+title = "friendly customer service representative smiling on phone call, professional, headset, warm lighting"
+
+[[outputs]]
+id = "VPCbDzyZGt9lehdWqXBRE"
+uri = "file://attached_assets/stock_images/customer-call-service_2.jpg"
+type = "image"
+title = "friendly customer service representative smiling on phone call, professional, headset, warm lighting"
+
+[[outputs]]
+id = "S5z_YhtgDlszQMgtBdZjQ"
+uri = "file://attached_assets/stock_images/customer-call-service_3.jpg"
+type = "image"
+title = "friendly customer service representative smiling on phone call, professional, headset, warm lighting"

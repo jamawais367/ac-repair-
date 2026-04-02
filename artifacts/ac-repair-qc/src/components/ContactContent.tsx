@@ -11,7 +11,16 @@ const PHONE_LINK = "tel:+19035550100";
 export function ContactContent() {
   return (
     <>
-      <section className="bg-primary pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+      <section className="pt-24 pb-16 text-primary-foreground relative overflow-hidden">
+        {/* Background photo — person on call */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/contact-bg.jpg"
+            alt="Customer service representative ready to take your call"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-primary/85" />
+        </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <FadeIn>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6">Contact Us</h1>
