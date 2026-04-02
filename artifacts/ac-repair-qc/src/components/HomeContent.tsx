@@ -1,7 +1,10 @@
 "use client";
 
 import React from "react";
-import { Phone, Clock, ShieldCheck, ThermometerSun, Wrench, Snowflake, Fan, MapPin, Zap, CheckCircle2 } from "lucide-react";
+import {
+  Phone, Clock, ShieldCheck, ThermometerSun, Wrench, Snowflake,
+  Fan, MapPin, Zap, CheckCircle2, Star, Users, Award, Headphones
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FadeIn } from "@/components/FadeIn";
@@ -11,19 +14,18 @@ const PHONE_NUMBER = "(903) 555-0100";
 const PHONE_LINK = "tel:+19035550100";
 
 export function HomeContent() {
-  const scrollToForm = () => {
-    document.getElementById('service-form')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-32 lg:pt-36 lg:pb-48 overflow-hidden">
-        {/* Background Image with Overlay */}
+      {/* ── 1. HERO SECTION ── */}
+      <section id="home" className="relative pt-24 pb-32 lg:pt-36 lg:pb-48 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="/hero-bg.png" 
-            alt="HVAC technician repairing AC unit" 
+          <img
+            src="/hero-bg.png"
+            alt="HVAC technician repairing AC unit"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40 mix-blend-multiply" />
@@ -38,10 +40,11 @@ export function HomeContent() {
                 <span>Fast Response Time (1-2 Hours)</span>
               </div>
             </FadeIn>
-            
+
             <FadeIn delay={0.1}>
               <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-6 drop-shadow-lg">
-                Emergency AC Repair in Queen City, TX <span className="text-accent block mt-2">– 24/7 Fast Service</span>
+                Emergency AC Repair in Queen City, TX{" "}
+                <span className="text-accent block mt-2">– 24/7 Fast Service</span>
               </h1>
             </FadeIn>
 
@@ -58,7 +61,7 @@ export function HomeContent() {
                   {PHONE_NUMBER}
                 </a>
               </Button>
-              <Button size="lg" variant="outline" className="h-16 px-8 text-lg bg-white/10 hover:bg-white/20 text-white border-white/30 backdrop-blur-sm font-semibold w-full sm:w-auto" onClick={scrollToForm}>
+              <Button size="lg" variant="outline" className="h-16 px-8 text-lg bg-white/10 hover:bg-white/20 text-white border-white/30 backdrop-blur-sm font-semibold w-full sm:w-auto" onClick={scrollToContact}>
                 Request Service Online
               </Button>
             </FadeIn>
@@ -66,7 +69,7 @@ export function HomeContent() {
             <FadeIn delay={0.4} className="mt-8 flex items-center gap-6 text-white/80 text-sm font-medium">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-accent" />
-                <span>Licensed & Insured</span>
+                <span>Licensed &amp; Insured</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-accent" />
@@ -77,37 +80,118 @@ export function HomeContent() {
         </div>
       </section>
 
-      {/* Urgent Context Section */}
-      <section className="py-16 bg-white relative z-20 -mt-10 rounded-t-3xl border-t border-border shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+      {/* ── 2. ABOUT US ── */}
+      <section id="about" className="py-20 bg-white relative z-20 -mt-10 rounded-t-3xl border-t border-border shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="grid lg:grid-cols-2 gap-14 items-center max-w-6xl mx-auto">
             <FadeIn>
-              <h2 className="text-3xl font-heading font-bold text-primary mb-6">Don't suffer in the Texas heat.</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                We understand how extreme the heat can get, and a broken AC is not something you can wait to fix. That's why our team is always ready to respond to urgent calls, day or night.
+              <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Who We Are</h2>
+              <h3 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">
+                Queen City's Trusted AC Repair Specialists
+              </h3>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                We are a locally owned HVAC company serving Queen City, TX and the surrounding region. Our team of certified technicians understands how brutal East Texas summers can be — and we know a broken AC is never just an inconvenience, it's an emergency.
               </p>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                Founded on the principles of speed, honesty, and quality workmanship, we've helped hundreds of families and businesses get their comfort restored — day or night. When you call us, you'll speak to a real person who dispatches a technician right away.
+              </p>
+              <div className="grid grid-cols-3 gap-6 pt-4 border-t border-border">
+                {[
+                  { icon: Users, value: "500+", label: "Customers Served" },
+                  { icon: Award, value: "10+ Yrs", label: "Experience" },
+                  { icon: Headphones, value: "24/7", label: "Availability" },
+                ].map((stat, i) => (
+                  <div key={i} className="text-center">
+                    <stat.icon className="h-6 w-6 text-accent mx-auto mb-2" />
+                    <div className="text-2xl font-heading font-bold text-primary">{stat.value}</div>
+                    <div className="text-sm text-muted-foreground font-medium">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.15}>
+              <div className="bg-secondary/40 rounded-2xl p-8 border border-border/50 space-y-5">
+                <h4 className="text-xl font-heading font-bold text-primary mb-2">Don't suffer in the Texas heat.</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  We understand how extreme the heat can get, and a broken AC is not something you can wait to fix. That's why our team is always ready to respond to urgent calls, day or night — including weekends and holidays.
+                </p>
+                <ul className="space-y-3">
+                  {[
+                    "Locally owned & community trusted",
+                    "Fully licensed, bonded, and insured",
+                    "Transparent pricing — no hidden fees",
+                    "Service all major brands & models",
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-center gap-3 text-foreground font-medium">
+                      <CheckCircle2 className="h-5 w-5 text-accent shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Button className="w-full mt-2 bg-primary hover:bg-primary/90 font-bold" size="lg" asChild>
+                  <a href={PHONE_LINK} className="flex items-center justify-center gap-2">
+                    <Phone className="h-5 w-5" />
+                    Call Us Now — {PHONE_NUMBER}
+                  </a>
+                </Button>
+              </div>
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* ── 3. WHY CHOOSE US ── */}
+      <section id="why-us" className="py-20 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4">
+          <FadeIn className="text-center max-w-2xl mx-auto mb-14">
+            <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Dependable Experts</h2>
+            <h3 className="text-3xl md:text-4xl font-heading font-bold mb-4">Why Choose Us for Your Emergency?</h3>
+            <p className="text-primary-foreground/75 text-lg">
+              When you're dealing with an AC emergency, you need a team you can trust to show up fast, diagnose accurately, and fix it right the first time.
+            </p>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {[
+              { icon: Clock, title: "Same-Day Response", desc: "We dispatch within 60 minutes of your call — day, night, weekends, or holidays." },
+              { icon: ShieldCheck, title: "Licensed & Insured", desc: "Every technician is certified, background-checked, and fully insured for your peace of mind." },
+              { icon: ThermometerSun, title: "All Brands Serviced", desc: "We repair and maintain every major AC brand — Carrier, Trane, Lennox, Rheem, and more." },
+              { icon: Zap, title: "Upfront Pricing", desc: "No surprise charges. You'll know the cost before any work begins, guaranteed." },
+              { icon: Wrench, title: "Expert Technicians", desc: "Years of hands-on HVAC experience means your repair is done right the first time." },
+              { icon: Headphones, title: "24/7 Availability", desc: "Our phones are always answered. Real help, real fast — any hour, any day." },
+            ].map((item, i) => (
+              <FadeIn key={i} delay={i * 0.08}>
+                <div className="bg-white/10 hover:bg-white/15 transition-colors border border-white/10 rounded-2xl p-7 h-full">
+                  <div className="h-12 w-12 rounded-xl bg-accent/20 flex items-center justify-center mb-5">
+                    <item.icon className="h-6 w-6 text-accent" />
+                  </div>
+                  <h4 className="text-lg font-heading font-bold mb-3">{item.title}</h4>
+                  <p className="text-primary-foreground/70 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. OUR SERVICES ── */}
       <section id="services" className="py-20 bg-secondary/50">
         <div className="container mx-auto px-4">
           <FadeIn className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Our Expertise</h2>
-            <h3 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Our Emergency AC Services Include</h3>
-            <div className="w-20 h-1.5 bg-accent mx-auto rounded-full"></div>
+            <h3 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Emergency AC Services We Offer</h3>
+            <div className="w-20 h-1.5 bg-accent mx-auto rounded-full" />
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               { icon: Clock, title: "24/7 Emergency AC Repair", desc: "Round-the-clock rapid response when your system fails completely." },
-              { icon: ThermometerSun, title: "AC Not Cooling Fix", desc: "System running but blowing warm air? We'll diagnose and fix it." },
+              { icon: ThermometerSun, title: "AC Not Cooling Fix", desc: "System running but blowing warm air? We'll diagnose and fix it fast." },
               { icon: Wrench, title: "Thermostat Issues", desc: "Calibration, repair, or replacement of malfunctioning thermostats." },
               { icon: Snowflake, title: "Refrigerant Leak Repair", desc: "Safe detection and repair of leaks, plus proper recharging." },
               { icon: Fan, title: "Compressor Repair", desc: "Expert diagnosis and replacement of failing compressors." },
-              { icon: Zap, title: "Complete System Diagnostics", desc: "Thorough inspection to identify hidden issues before they worsen." }
+              { icon: Zap, title: "Complete System Diagnostics", desc: "Thorough inspection to identify hidden issues before they worsen." },
             ].map((service, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md hover:border-primary/20 transition-all group h-full">
@@ -123,122 +207,153 @@ export function HomeContent() {
         </div>
       </section>
 
-      {/* Why Choose Us & Form Section */}
-      <section id="why-us" className="py-24 bg-white">
+      {/* ── 5. TESTIMONIALS ── */}
+      <section id="testimonials" className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            
-            {/* Why Choose Us Text */}
-            <div>
-              <FadeIn>
-                <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Dependable Experts</h2>
-                <h3 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">Why Choose Us for Your Emergency?</h3>
-                <p className="text-lg text-muted-foreground mb-8">
-                  When you're dealing with an AC emergency, you need a team you can trust to show up fast, diagnose the problem accurately, and fix it right the first time.
-                </p>
-                
-                <div className="space-y-6">
-                  {[
-                    "Fast response time (same-day service)",
-                    "Experienced HVAC technicians",
-                    "Affordable pricing",
-                    "Fully equipped for all AC brands",
-                    "Available nights, weekends & holidays"
-                  ].map((benefit, i) => (
-                    <div key={i} className="flex items-start gap-4">
-                      <div className="mt-1 bg-accent/10 p-1 rounded-full">
-                        <CheckCircle2 className="h-5 w-5 text-accent" />
-                      </div>
-                      <p className="text-lg font-medium text-foreground">{benefit}</p>
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
-            </div>
+          <FadeIn className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">What Our Customers Say</h2>
+            <h3 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Real Reviews from Queen City Residents</h3>
+            <div className="w-20 h-1.5 bg-accent mx-auto rounded-full" />
+          </FadeIn>
 
-            {/* Service Request Form */}
-            <div id="service-form" className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-br from-primary/5 to-accent/5 rounded-3xl -z-10 transform rotate-1"></div>
-              <FadeIn delay={0.2} className="bg-white p-8 sm:p-10 rounded-2xl shadow-xl border border-border relative z-10">
-                <div className="mb-8">
-                  <h4 className="text-2xl font-heading font-bold text-primary mb-2">Request Emergency Service</h4>
-                  <p className="text-muted-foreground text-sm">Fill out the form below or call us directly for immediate assistance.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[
+              {
+                name: "Maria T.",
+                location: "Queen City, TX",
+                review: "My AC went out at 10 PM on the hottest night of the year. They had a technician at my door within 90 minutes. Fixed the problem same night — I couldn't believe it. Absolutely outstanding service!",
+                stars: 5,
+              },
+              {
+                name: "James R.",
+                location: "Atlanta, TX",
+                review: "Called them on a Sunday morning when my compressor died. Honest diagnosis, fair pricing, and the repair was done in under two hours. This is the only AC company I'll ever call again.",
+                stars: 5,
+              },
+              {
+                name: "Sandra & Mike H.",
+                location: "Texarkana, TX",
+                review: "Professional, punctual, and knowledgeable. They explained everything clearly and didn't try to upsell us on things we didn't need. Our AC has been running perfectly ever since. Highly recommend!",
+                stars: 5,
+              },
+            ].map((t, i) => (
+              <FadeIn key={i} delay={i * 0.1}>
+                <div className="bg-secondary/40 border border-border/50 rounded-2xl p-8 flex flex-col h-full">
+                  <div className="flex gap-1 mb-4">
+                    {Array.from({ length: t.stars }).map((_, s) => (
+                      <Star key={s} className="h-5 w-5 fill-accent text-accent" />
+                    ))}
+                  </div>
+                  <p className="text-foreground leading-relaxed flex-1 mb-6 italic">"{t.review}"</p>
+                  <div className="border-t border-border pt-4">
+                    <div className="font-heading font-bold text-primary">{t.name}</div>
+                    <div className="text-sm text-muted-foreground flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {t.location}
+                    </div>
+                  </div>
                 </div>
-                
-                <ServiceForm />
               </FadeIn>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Call To Action Banner */}
-      <section className="bg-primary text-primary-foreground py-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==')]"></div>
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <FadeIn>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6">Don't let the heat take over your home.</h2>
-            <p className="text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto">
-              Call now for emergency AC repair in Queen City and get your system fixed today. Our technicians are standing by.
-            </p>
-            <Button size="lg" className="h-20 px-10 text-2xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold shadow-2xl shadow-black/20" asChild>
-              <a href={PHONE_LINK} className="flex items-center justify-center gap-4">
-                <Phone className="h-8 w-8 animate-bounce" />
-                {PHONE_NUMBER}
-              </a>
-            </Button>
-          </FadeIn>
+      {/* ── 6. CALL TO ACTION + FORM ── */}
+      <section id="contact" className="py-20 bg-primary relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==')]" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-14 items-start max-w-6xl mx-auto">
+
+            {/* CTA copy */}
+            <FadeIn className="text-primary-foreground">
+              <h2 className="text-sm font-bold tracking-widest text-accent uppercase mb-2">Get Help Now</h2>
+              <h3 className="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+                Don't let the heat take over your home.
+              </h3>
+              <p className="text-xl text-primary-foreground/80 mb-10 leading-relaxed">
+                Call now for emergency AC repair in Queen City and get your system fixed today. Our technicians are standing by around the clock.
+              </p>
+              <Button size="lg" className="h-20 px-10 text-2xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold shadow-2xl shadow-black/20 mb-10" asChild>
+                <a href={PHONE_LINK} className="flex items-center justify-center gap-4">
+                  <Phone className="h-8 w-8 animate-bounce" />
+                  {PHONE_NUMBER}
+                </a>
+              </Button>
+
+              <div className="space-y-4 pt-6 border-t border-white/20">
+                {[
+                  "Available 24/7 — including weekends & holidays",
+                  "Same-day service in Queen City and nearby areas",
+                  "Upfront pricing, no surprise fees",
+                ].map((point, i) => (
+                  <div key={i} className="flex items-center gap-3 text-primary-foreground/85 font-medium">
+                    <CheckCircle2 className="h-5 w-5 text-accent shrink-0" />
+                    {point}
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+
+            {/* Service Request Form */}
+            <FadeIn delay={0.15}>
+              <div id="service-form" className="bg-white rounded-2xl shadow-2xl p-8 sm:p-10">
+                <div className="mb-6">
+                  <h4 className="text-2xl font-heading font-bold text-primary mb-1">Request Emergency Service</h4>
+                  <p className="text-muted-foreground text-sm">Fill out the form and a technician will contact you shortly.</p>
+                </div>
+                <ServiceForm />
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </section>
 
-      {/* FAQs Section */}
+      {/* ── FAQs ── */}
       <section id="faq" className="py-20 bg-secondary/30">
         <div className="container mx-auto px-4">
           <FadeIn className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Frequently Asked Questions</h2>
-            <div className="w-20 h-1.5 bg-accent mx-auto rounded-full"></div>
+            <div className="w-20 h-1.5 bg-accent mx-auto rounded-full" />
           </FadeIn>
 
           <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="w-full space-y-4">
-              <FadeIn delay={0.1}>
-                <AccordionItem value="item-1" className="bg-white border border-border rounded-lg px-6">
-                  <AccordionTrigger className="text-lg font-heading font-semibold py-6 hover:no-underline hover:text-primary">
-                    How fast can you arrive?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-base pb-6 leading-relaxed">
-                    We usually respond within 1–2 hours for emergency calls in Queen City. We dispatch the nearest available technician immediately to minimize your wait time in the heat.
-                  </AccordionContent>
-                </AccordionItem>
-              </FadeIn>
-              
-              <FadeIn delay={0.2}>
-                <AccordionItem value="item-2" className="bg-white border border-border rounded-lg px-6">
-                  <AccordionTrigger className="text-lg font-heading font-semibold py-6 hover:no-underline hover:text-primary">
-                    Do you offer 24/7 service?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-base pb-6 leading-relaxed">
-                    Yes, we are available 24 hours a day, 7 days a week. AC emergencies don't stick to business hours, and neither do we.
-                  </AccordionContent>
-                </AccordionItem>
-              </FadeIn>
-
-              <FadeIn delay={0.3}>
-                <AccordionItem value="item-3" className="bg-white border border-border rounded-lg px-6">
-                  <AccordionTrigger className="text-lg font-heading font-semibold py-6 hover:no-underline hover:text-primary">
-                    What if my AC stops at night?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-base pb-6 leading-relaxed">
-                    No problem — our technicians are available anytime for emergency repairs. Whether it's 2 PM or 2 AM, give us a call and we'll get your system running again.
-                  </AccordionContent>
-                </AccordionItem>
-              </FadeIn>
+              {[
+                {
+                  q: "How fast can you arrive?",
+                  a: "We usually respond within 1–2 hours for emergency calls in Queen City. We dispatch the nearest available technician immediately to minimize your wait time in the heat.",
+                },
+                {
+                  q: "Do you offer 24/7 service?",
+                  a: "Yes, we are available 24 hours a day, 7 days a week. AC emergencies don't stick to business hours, and neither do we.",
+                },
+                {
+                  q: "What if my AC stops at night?",
+                  a: "No problem — our technicians are available anytime for emergency repairs. Whether it's 2 PM or 2 AM, give us a call and we'll get your system running again.",
+                },
+                {
+                  q: "What brands do you service?",
+                  a: "We work on all major brands including Carrier, Trane, Lennox, Rheem, Goodman, York, and more. No matter what system you have, we can fix it.",
+                },
+              ].map((item, i) => (
+                <FadeIn key={i} delay={i * 0.1}>
+                  <AccordionItem value={`item-${i}`} className="bg-white border border-border rounded-lg px-6">
+                    <AccordionTrigger className="text-lg font-heading font-semibold py-6 hover:no-underline hover:text-primary text-left">
+                      {item.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground text-base pb-6 leading-relaxed">
+                      {item.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                </FadeIn>
+              ))}
             </Accordion>
           </div>
         </div>
       </section>
 
-      {/* Areas We Serve */}
+      {/* ── AREAS WE SERVE ── */}
       <section className="py-16 bg-white border-t border-border">
         <div className="container mx-auto px-4 text-center">
           <FadeIn>
